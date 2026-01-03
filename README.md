@@ -1,23 +1,13 @@
-# Geochemical Analysis of Sediment Core X-32
+# Geochemical Analysis
 
-## What is this analysis?
+This document analyzes a dataset of elemental concentrations. The question: **What patterns exist in this data, and how do they change through time?** We use **Principal Component Analysis (PCA)** to find the main patterns.
 
-This document analyzes elemental concentration data from a sediment core. Sediment cores are vertical samples extracted from lake or ocean floors — each layer represents a different time period, with deeper layers being older.
-
-We have measurements of 13 chemical elements at 167 different depths. The question: **What patterns exist in this data, and how do they change through time?**
-
-With 13 variables, direct visualization is impractical. We use **Principal Component Analysis (PCA)** to find the main patterns.
-
----
-
-## The Data
+## Dataset
 
 **Source:** Sediment core X-32
-**Samples:** 167 (after removing incomplete records)
-**Depth range:** 825–1685 cm
-**Elements (13):** Al, Zn, Pb, Cd, B, Mg, Ga, Ca, Sr, Ba, Na, Li, K
-
----
+**Samples:** 167 (after removing rows with missing values)
+**Depth range:** 825–2025 cm
+**Elements used in the analysis (13):** Al, Zn, Pb, Cd, B, Mg, Ga, Ca, Sr, Ba, Na, Li, K
 
 ## Step 1: Understanding Element Distributions
 
@@ -37,7 +27,6 @@ Before any analysis, we need to see what we're working with.
 
 **Implication:** We need to transform and standardize the data before analysis.
 
----
 
 ## Step 2: How Do Elements Relate to Each Other?
 
@@ -59,17 +48,12 @@ Three groups emerge:
 | **Group 2** | Zn, Pb, Sr | Another correlated cluster. |
 | **Group 3** | B, Ga, Cd, Li | More variable relationships, some negative correlations with Group 1. |
 
-**What this means:** The 13 elements don't tell 13 independent stories. Elements within a group rise and fall together, suggesting they're controlled by common factors. PCA will identify these shared patterns.
-
----
 
 ## Step 3: Principal Component Analysis
 
 ### What is PCA?
 
-Imagine you measured both height and arm span for 100 people. These measurements are correlated — tall people have longer arms. You could describe each person with two numbers, but really there's one main pattern: "body size." A second, smaller pattern might be "proportions" (long-armed vs. short-armed for a given height).
-
-PCA finds these underlying patterns automatically. It takes correlated variables and creates new, uncorrelated "components" that capture the main sources of variation.
+PCA finds these underlying patterns in the dataset. It takes correlated variables and creates new, uncorrelated "components" that capture the main sources of variation.
 
 ### Preparing the Data
 
@@ -90,7 +74,6 @@ Before PCA, we:
 
 The first component alone explains 39% of all variation in the data. By the fourth component, we've captured over three-quarters of the total variance. The remaining 9 components explain only noise and minor variations.
 
----
 
 ## Step 4: What Do the Components Mean?
 
@@ -133,7 +116,6 @@ These three trace elements share a pattern that's independent of the major eleme
 
 This captures variation in B and Li that isn't explained by earlier components.
 
----
 
 ## Step 5: Validation — Do These Patterns Hold Up?
 
@@ -149,7 +131,6 @@ PCA groups elements mathematically. But do elements with similar loadings actual
 
 **Conclusion:** The PCA structure is real. Elements that PCA groups together actually co-vary in the depth record.
 
----
 
 ## Step 6: How Do Patterns Change with Depth?
 
@@ -174,11 +155,7 @@ All four components show systematic variation with depth. This isn't noise — t
 
 The specific interpretation of *what caused* these changes requires additional context: Where is this core from? What's the age model? What regional events might be recorded? That interpretation is beyond what the data alone can tell us.
 
----
-
 ## Summary
-
-### What we found
 
 1. **The data has structure.** 13 elements reduce to 4 main patterns explaining 76% of variance.
 
@@ -189,15 +166,3 @@ The specific interpretation of *what caused* these changes requires additional c
 
 3. **Patterns change systematically with depth.** The element composition at different depths isn't random — there are trends and transitions in the record.
 
-### What we don't know from this analysis
-
-- **What processes drive these patterns.** PCA identifies correlations, not causes.
-- **Why changes occur at specific depths.** That requires dating and regional context.
-- **Whether signals are original or altered.** Post-depositional changes can modify element distributions.
-
-### Next steps for interpretation
-
-- Age model to convert depth to time
-- Regional geological context
-- Comparison with other environmental proxies
-- Domain expertise in sediment geochemistry
